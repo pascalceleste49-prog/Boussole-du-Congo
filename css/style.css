@@ -1,0 +1,1373 @@
+/* =========================================================
+   BOUSSOLE DU CONGO
+   Feuille de style principale
+   ========================================================= */
+
+/* =========================
+   1. VARIABLES
+   ========================= */
+
+:root {
+    --green-dark: #064e3b;
+    --green: #087443;
+    --green-light: #10a765;
+
+    --yellow: #f4c430;
+    --yellow-light: #fff4c2;
+
+    --red: #c62828;
+
+    --white: #ffffff;
+    --cream: #f8faf7;
+    --light: #eef5f0;
+
+    --dark: #17211c;
+    --gray-dark: #46534c;
+    --gray: #6b756f;
+    --gray-light: #dfe7e2;
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.14);
+
+    --radius: 16px;
+    --transition: 0.3s ease;
+
+    --max-width: 1200px;
+}
+
+
+/* =========================
+   2. RESET
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+    transition: all var(--transition);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* =========================
+   3. HEADER / NAVIGATION
+   ========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(6, 78, 59, 0.97);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 3px solid var(--yellow);
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+nav {
+    max-width: var(--max-width);
+    margin: auto;
+
+    min-height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 25px;
+}
+
+/* Logo */
+
+nav > div {
+    display: flex;
+    align-items: center;
+}
+
+nav img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+
+    transition: transform var(--transition);
+}
+
+nav img:hover {
+    transform: scale(1.06);
+}
+
+
+/* Menu */
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav ul li a {
+    position: relative;
+
+    display: block;
+
+    padding: 10px 14px;
+
+    color: var(--white);
+    font-size: 0.93rem;
+    font-weight: 600;
+
+    border-radius: 8px;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--yellow);
+}
+/* =========================================
+   BOUTON DARK MODE
+========================================= */
+
+#theme-toggle {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+
+    font-size: 1.2rem;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background: var(--yellow);
+    color: var(--dark);
+
+    transform: rotate(20deg);
+}
+
+
+/* =========================
+   4. TITRES GÉNÉRAUX
+   ========================= */
+
+section {
+    padding: 90px 25px;
+}
+
+section > * {
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1,
+h2 {
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    color: var(--green-dark);
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--gray-dark);
+}
+
+
+/* =========================
+   5. HERO
+   ========================= */
+
+#hero {
+    position: relative;
+
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 100px 25px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(6, 78, 59, 0.96),
+            rgba(8, 116, 67, 0.88)
+        );
+}
+
+#hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    top: -150px;
+    right: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(244, 196, 48, 0.18);
+}
+
+#hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    bottom: -120px;
+    left: -80px;
+
+    border-radius: 50%;
+
+    background: rgba(198, 40, 40, 0.15);
+}
+
+#hero h1 {
+    position: relative;
+    z-index: 2;
+
+    color: var(--white);
+
+    margin-bottom: 20px;
+}
+
+#hero p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 750px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 1.1rem;
+}
+
+
+/* =========================
+   6. HERO ACCUEIL
+   ========================= */
+
+#index #hero {
+    min-height: 650px;
+
+    flex-direction: row;
+    gap: 70px;
+
+    text-align: left;
+}
+
+#index #hero > div {
+    position: relative;
+    z-index: 2;
+}
+
+#index #img_hero {
+    flex: 0 0 300px;
+
+    display: flex;
+    justify-content: center;
+}
+
+#index #img_hero img {
+    width: 280px;
+    height: 280px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+}
+
+#index #hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+
+    color: var(--yellow);
+
+    margin-bottom: 15px;
+}
+
+#index #hero h2 {
+    color: var(--white);
+
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+
+    margin-bottom: 20px;
+}
+
+#index #hero p {
+    font-size: 1.1rem;
+}
+
+
+/* =========================
+   7. PRESENTATION
+   ========================= */
+
+#presentation {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 25px;
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+#presentation > div {
+    background: var(--white);
+
+    padding: 35px;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    border-top: 4px solid var(--green);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+#presentation > div:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+#presentation #description {
+    border-top-color: var(--yellow);
+}
+
+#presentation #valeurs {
+    border-top-color: var(--green);
+}
+
+#presentation #objectifs {
+    border-top-color: var(--red);
+}
+
+#presentation h2 {
+    font-size: 1.4rem;
+}
+
+#presentation ul {
+    padding-left: 0;
+}
+
+#presentation li {
+    position: relative;
+
+    padding: 8px 0 8px 25px;
+
+    color: var(--gray-dark);
+}
+
+#presentation li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 0;
+
+    color: var(--green);
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   8. CHIFFRES / IMPACT
+   ========================= */
+
+#chiffres {
+    text-align: center;
+
+    background: var(--green-dark);
+}
+
+#chiffres h2 {
+    color: var(--white);
+}
+
+#chiffres > div > p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#chiffres ul {
+    max-width: 900px;
+
+    margin: 45px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+#chiffres li {
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: var(--radius);
+
+    transition: transform var(--transition);
+}
+
+#chiffres li:hover {
+    transform: translateY(-8px);
+}
+
+#chiffres li > span:first-child {
+    color: var(--yellow);
+
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+#chiffres li > span:nth-child(2) {
+    color: var(--yellow);
+
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#chiffres li p {
+    margin-top: 5px;
+
+    color: var(--white);
+}
+
+
+/* =========================
+   9. BOUTONS
+   ========================= */
+
+#boutons {
+    text-align: center;
+
+    padding: 70px 25px;
+
+    background: var(--light);
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 13px 28px;
+
+    margin: 8px;
+
+    border: 2px solid var(--green);
+
+    border-radius: 50px;
+
+    background: var(--green);
+
+    color: var(--white) !important;
+
+    font-weight: 700;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+
+    background: var(--green-dark);
+
+    box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25);
+}
+
+#boutons .btn:first-child {
+    background: var(--yellow);
+    border-color: var(--yellow);
+
+    color: var(--dark) !important;
+}
+
+#boutons .btn:first-child:hover {
+    background: #e4b41e;
+}
+
+
+/* =========================
+   10. PAGES INTERNES
+   ========================= */
+
+#about section:not(#hero),
+#domaines section:not(#hero) {
+    max-width: 1000px;
+    margin: auto;
+}
+
+
+/* =========================
+   11. HISTOIRE / MISSION
+   ========================= */
+
+#histoire,
+#mission,
+#education,
+#sante,
+#protection_de_lenvironnement,
+#lutte_contre_la_pauvrete {
+    background: var(--white);
+}
+
+#histoire > div,
+#mission > div,
+#education,
+#sante,
+#protection_de_lenvironnement,
+#lutte_contre_la_pauvrete {
+    max-width: 1000px;
+
+    padding: 50px;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+#histoire h2,
+#mission h2,
+#education h2,
+#sante h2,
+#protection_de_lenvironnement h2,
+#lutte_contre_la_pauvrete h2 {
+    position: relative;
+
+    padding-bottom: 15px;
+}
+
+#histoire h2::after,
+#mission h2::after,
+#education h2::after,
+#sante h2::after,
+#protection_de_lenvironnement h2::after,
+#lutte_contre_la_pauvrete h2::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 60px;
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: var(--yellow);
+}
+
+
+/* =========================
+   12. VALEURS / OBJECTIFS
+   ========================= */
+
+#valeurs,
+#objectifs,
+#equipe {
+    background: var(--cream);
+}
+
+#valeurs > div,
+#objectifs > div,
+#equipe > div {
+    max-width: 1000px;
+
+    padding: 45px;
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+#valeurs li,
+#objectifs li {
+    position: relative;
+
+    padding: 12px 15px 12px 35px;
+
+    border-bottom: 1px solid var(--gray-light);
+}
+
+#valeurs li::before {
+    content: "◆";
+
+    position: absolute;
+    left: 5px;
+
+    color: var(--yellow);
+}
+
+#objectifs li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 5px;
+
+    color: var(--green);
+}
+
+
+/* =========================
+   13. DOMAINES
+   ========================= */
+
+#domaines #hero {
+    min-height: 450px;
+}
+
+#education,
+#sante,
+#protection_de_lenvironnement,
+#lutte_contre_la_pauvrete {
+    margin-top: 30px;
+    margin-bottom: 30px;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+#education:hover,
+#sante:hover,
+#protection_de_lenvironnement:hover,
+#lutte_contre_la_pauvrete:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-hover);
+}
+
+#education {
+    border-left: 6px solid var(--green);
+}
+
+#sante {
+    border-left: 6px solid var(--red);
+}
+
+#protection_de_lenvironnement {
+    border-left: 6px solid var(--green-light);
+}
+
+#lutte_contre_la_pauvrete {
+    border-left: 6px solid var(--yellow);
+}
+
+
+/* =========================
+   14. PAGE DON
+   ========================= */
+
+#donation-options {
+    max-width: 1000px;
+    margin: auto;
+
+    text-align: center;
+}
+
+#donation-options ul {
+    max-width: 700px;
+
+    margin: 35px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+#donation-options li {
+    padding: 25px;
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    font-weight: 600;
+
+    border-top: 4px solid var(--yellow);
+
+    transition: transform var(--transition);
+}
+
+#donation-options li:hover {
+    transform: translateY(-6px);
+}
+
+
+/* =========================
+   15. PAGE CONTACT
+   ========================= */
+
+#contact-info,
+#contact-form,
+#map {
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+#contact-info {
+    text-align: center;
+}
+
+#contact-info ul {
+    max-width: 700px;
+
+    margin: 40px auto 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+#contact-info li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 25px;
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+#contact-info i {
+    font-size: 2rem;
+
+    color: var(--green);
+}
+
+
+/* =========================
+   16. FORMULAIRE
+   ========================= */
+
+#contact-form {
+    margin-top: 30px;
+    margin-bottom: 30px;
+
+    padding: 50px;
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+#contact-form h2 {
+    text-align: center;
+}
+
+#contact-form form {
+    max-width: 700px;
+
+    margin: 35px auto 0;
+}
+
+#contact-form form > div {
+    margin-bottom: 20px;
+}
+
+#contact-form label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--green-dark);
+
+    font-weight: 700;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--gray-light);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: var(--cream);
+
+    color: var(--dark);
+
+    font-family: inherit;
+
+    transition:
+        border var(--transition),
+        box-shadow var(--transition);
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+    border-color: var(--green);
+
+    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.12);
+}
+
+#contact-form textarea {
+    resize: vertical;
+}
+
+#contact-form button {
+    display: block;
+
+    margin: 25px auto 0;
+
+    padding: 13px 35px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: var(--green);
+
+    color: var(--white);
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+#contact-form button:hover {
+    background: var(--green-dark);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   17. GOOGLE MAPS
+   ========================= */
+
+#map {
+    margin-top: 30px;
+}
+
+#map h2 {
+    text-align: center;
+}
+
+#google-map {
+    overflow: hidden;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    border: 5px solid var(--white);
+}
+
+#google-map iframe {
+    display: block;
+
+    width: 100%;
+    height: 400px;
+
+    border: none;
+}
+
+
+/* =========================
+   18. FOOTER
+   ========================= */
+
+footer {
+    margin-top: 50px;
+
+    padding: 60px 25px 25px;
+
+    background: #052f25;
+
+    color: var(--white);
+
+    border-top: 4px solid var(--yellow);
+}
+
+footer > div {
+    max-width: var(--max-width);
+
+    margin: auto;
+}
+
+#footer-links {
+    margin-bottom: 35px;
+}
+
+#footer-links ul {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px 25px;
+}
+
+#footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+
+    transition: color var(--transition);
+}
+
+#footer-links a:hover {
+    color: var(--yellow);
+}
+
+#footer-contact {
+    text-align: center;
+
+    padding: 25px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#footer-contact p {
+    color: var(--white);
+
+    margin-bottom: 15px;
+}
+
+#footer-contact ul {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+#footer-contact a {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    color: var(--white);
+
+    font-size: 1.2rem;
+
+    transition: var(--transition);
+}
+
+#footer-contact a:hover {
+    background: var(--yellow);
+
+    color: var(--dark);
+
+    transform: translateY(-3px);
+}
+
+#copyright {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    text-align: center;
+}
+
+#copyright p {
+    color: rgba(255, 255, 255, 0.6);
+
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   19. RESPONSIVE TABLETTE
+   ========================= */
+
+@media (max-width: 992px) {
+
+    nav {
+        flex-direction: column;
+
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        margin-top: 10px;
+    }
+
+    #index #hero {
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 30px;
+    }
+
+    #presentation {
+        grid-template-columns: 1fr;
+    }
+
+    #donation-options ul,
+    #contact-info ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   20. RESPONSIVE MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 60px 18px;
+    }
+
+    nav {
+        min-height: auto;
+    }
+
+    nav img {
+        width: 60px;
+        height: 60px;
+    }
+
+    nav ul {
+        gap: 3px;
+    }
+
+    nav ul li a {
+        padding: 7px 8px;
+
+        font-size: 0.78rem;
+    }
+
+    #hero {
+        min-height: 400px;
+
+        padding: 70px 20px;
+    }
+
+    #index #hero {
+        min-height: 550px;
+    }
+
+    #index #img_hero img {
+        width: 190px;
+        height: 190px;
+    }
+
+    #presentation > div,
+    #histoire > div,
+    #mission > div,
+    #valeurs > div,
+    #objectifs > div,
+    #equipe > div,
+    #contact-form {
+        padding: 25px;
+    }
+
+    #chiffres ul {
+        grid-template-columns: 1fr;
+    }
+
+    #google-map iframe {
+        height: 300px;
+    }
+
+    #footer-links ul {
+        flex-direction: column;
+
+        align-items: center;
+    }
+}
+/* =========================================
+   DARK MODE
+========================================= */
+
+/* BODY */
+
+body.dark-mode {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+
+/* TEXTES */
+
+body.dark-mode p,
+body.dark-mode li {
+    color: #d1d1d1;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #ffffff;
+}
+
+
+/* HEADER */
+
+body.dark-mode header {
+    background: #052f25;
+}
+
+
+/* HERO */
+
+body.dark-mode #hero {
+    background:
+        linear-gradient(
+            135deg,
+            #032b20,
+            #064e3b
+        );
+}
+
+
+/* CARTES */
+
+body.dark-mode #presentation > div,
+body.dark-mode #histoire > div,
+body.dark-mode #mission > div,
+body.dark-mode #valeurs > div,
+body.dark-mode #objectifs > div,
+body.dark-mode #equipe > div,
+body.dark-mode #education,
+body.dark-mode #sante,
+body.dark-mode #protection_de_lenvironnement,
+body.dark-mode #lutte_contre_la_pauvrete,
+body.dark-mode #donation-options li,
+body.dark-mode #contact-info li,
+body.dark-mode #contact-form {
+    background-color: #1e1e1e;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* SECTIONS CLAIRES */
+
+body.dark-mode #presentation,
+body.dark-mode #valeurs,
+body.dark-mode #objectifs,
+body.dark-mode #equipe,
+body.dark-mode #boutons {
+    background-color: #121212;
+}
+
+
+/* SECTIONS BLANCHES */
+
+body.dark-mode #histoire,
+body.dark-mode #mission,
+body.dark-mode #education,
+body.dark-mode #sante,
+body.dark-mode #protection_de_lenvironnement,
+body.dark-mode #lutte_contre_la_pauvrete {
+    background-color: #181818;
+}
+
+
+/* TITRES */
+
+body.dark-mode h2 {
+    color: #f4c430;
+}
+
+
+/* FORMULAIRE */
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: #292929;
+
+    color: #ffffff;
+
+    border-color: #444444;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #999999;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus {
+    border-color: var(--green-light);
+
+    box-shadow: 0 0 0 3px rgba(16, 167, 101, 0.15);
+}
+
+
+/* PAGE CONTACT */
+
+body.dark-mode #contact-info,
+body.dark-mode #contact-form,
+body.dark-mode #map {
+    background-color: #121212;
+}
+
+
+/* FOOTER */
+
+body.dark-mode footer {
+    background-color: #050505;
+}
+
+
+/* BORDURES */
+
+body.dark-mode #valeurs li,
+body.dark-mode #objectifs li {
+    border-color: #3a3a3a;
+}
+
+
+/* BOUTON THEME */
+
+body.dark-mode #theme-toggle {
+    background: var(--yellow);
+    color: #121212;
+}
+/* =========================================
+   ANIMATION FADE-IN
+========================================= */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BOUTON RETOUR EN HAUT */
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    padding: 10px 15px;
+    border-radius: 50%;
+    background-color: var(--green);
+    color: var(--white);
+    height: 60px;
+    width: 60px;
+    font-size: 1.5rem;
+}
+#back-to-top:hover {
+    background-color: var(--green-dark);
+    transform: translateY(0) scale(1.1);
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}

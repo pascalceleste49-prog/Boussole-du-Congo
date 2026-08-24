@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Boussole du Congo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lien bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div>
+                <img src="images/OG_logo_boussole.png" alt="Logo de l'ONG Boussole du Congo">
+            </div>
+            <ul>
+                <li>
+                    <a href="index.html">Accueil</a>
+                </li>
+                <li>
+                    <a href="about.html">A propos</a>
+                </li>
+                <li>
+                    <a href="domaines.html">Nos domaines d'intervention</a>
+                </li>
+                <li>
+                    <a href="dons.html">Faire un don</a>
+                </li>
+                <li>
+                    <a href="contacts.html">Contacts</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Changer le thème">
+                <i id="theme-icon" class="bi bi-moon-fill"></i>
+            </button>
+        </nav>
+    </header>
+    <section id="contact-info" class="fade-in">
+        <h1>Contact</h1>
+        <p>N'hésitez pas à nous contacter pour toute question ou information supplémentaire.</p>
+        <ul>
+            <li class="fade-left">
+                <i class="bi bi-map"></i>
+                <span>Marché de Ngambio, Brazzaville, République du Congo</span>
+            </li>
+            <li class="fade-left">
+                <i class="bi bi-phone"></i>
+                <span>+242 06 612 10 18</span>
+            </li>
+            <li class="fade-left">
+                <i class="bi bi-envelope"></i>
+                <span>boussoleducongo@gmail.com</span>
+            </li>
+        </ul>
+    </section>
+    <section id="contact-form" class="fade-in">
+        <h2>Envoyez-nous un message</h2>
+        <form action="#" method="post">
+            <div>
+                <label for="name">Nom :</label>
+                <input type="text" id="name" name="name" required placeholder="Votre nom">
+            </div>
+            <div>
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required placeholder="Votre email">
+            </div>
+            <div>
+                <label for="message">Message :</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Votre message"></textarea>
+            </div>
+            <button type="submit">Envoyer</button>
+        </form>
+    </section>
+    <footer class="fade-in">
+        <div id="footer-links" class="fade-left">
+            <ul>
+                <li>
+                    <a href="#contact-info">Contact</a>
+                </li>
+            </ul>
+        </div>
+        <div id="footer-contact" class="fade-right">
+            <p>Contactez-nous :</p>
+            <ul>
+                <li>
+                    <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=DmwnWslvszmbQrHWDTqmHjtSVRZJrxpWNnNhrGHcSpVbBrtRhGnNQRWMsCPchvNrkmVkJFjqCrlv" target="_blank">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://wa.me/242066121018" target="_blank">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="copyright" class="fade-in">
+            <p>&copy; 2026 Boussole du Congo. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <button id="back-to-top" aria-label="Retour en haut">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
