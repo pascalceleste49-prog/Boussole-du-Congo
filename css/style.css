@@ -768,6 +768,13 @@ p {
     transform: translateY(-6px);
 }
 
+#contacter_dons{
+    margin-left: 25em;
+}
+#contacter_dons p{
+    margin-left: 3em;
+    margin-bottom: 2em;
+}
 
 /* =========================
    15. PAGE CONTACT
@@ -1370,4 +1377,211 @@ body.dark-mode #theme-toggle {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+/* =========================================
+   PAGE DEVENIR BENEVOLE
+========================================= */
+
+
+
+/* FORMULAIRE */
+
+#formulaire_benevole {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 50px;
+
+    background: var(--white);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    border-top: 5px solid var(--yellow);
+}
+
+#formulaire_benevole form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* LABELS */
+
+#formulaire_benevole label {
+    margin-top: 12px;
+
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+
+/* CHAMPS DE SAISIE */
+
+#formulaire_benevole input,
+#formulaire_benevole select,
+#formulaire_benevole textarea {
+    width: 100%;
+    padding: 14px 16px;
+
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+
+    background: var(--cream);
+    color: var(--dark);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+
+/* EFFET AU FOCUS */
+
+#formulaire_benevole input:focus,
+#formulaire_benevole select:focus,
+#formulaire_benevole textarea:focus {
+    border-color: var(--green);
+
+    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.12);
+
+    background: var(--white);
+}
+
+
+/* ZONE MESSAGE */
+
+#formulaire_benevole textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+
+/* BOUTONS */
+
+#formulaire_benevole form button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+#formulaire_benevole form #envoyer {
+    background: var(--green);
+    color: var(--white);
+}
+
+#formulaire_benevole form #envoyer:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+#formulaire_benevole form button[type="reset"] {
+    background: var(--gray-light);
+    color: var(--dark);
+}
+
+#formulaire_benevole form button[type="reset"]:hover {
+    background: var(--gray);
+    color: var(--white);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode #formulaire_benevole {
+    background: #1e1e1e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode #formulaire_benevole label {
+    color: var(--yellow);
+}
+
+body.dark-mode #formulaire_benevole input,
+body.dark-mode #formulaire_benevole select,
+body.dark-mode #formulaire_benevole textarea {
+    background: #292929;
+    color: var(--white);
+    border-color: #444;
+}
+
+body.dark-mode #formulaire_benevole input::placeholder,
+body.dark-mode #formulaire_benevole textarea::placeholder {
+    color: #999;
+}
+
+body.dark-mode #formulaire_benevole input:focus,
+body.dark-mode #formulaire_benevole select:focus,
+body.dark-mode #formulaire_benevole textarea:focus {
+    border-color: var(--green-light);
+    background: #292929;
+}
+
+body.dark-mode #formulaire_benevole > button:last-child {
+    color: var(--yellow);
+    border-color: #555;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    #benevole #hero {
+        min-height: 350px;
+        padding: 60px 20px;
+    }
+
+    #formulaire_benevole {
+        margin: 35px 18px;
+        padding: 30px 22px;
+    }
+
+    #formulaire_benevole > button {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #benevole #hero h1 {
+        font-size: 1.8rem;
+    }
+
+    #formulaire_benevole {
+        padding: 25px 18px;
+    }
+
+    #formulaire_benevole input,
+    #formulaire_benevole select,
+    #formulaire_benevole textarea {
+        font-size: 0.9rem;
+    }
+}
+
+
+.erreur {
+    display: block;
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+#formulaire_benevole input:invalid,
+#formulaire_benevole select:invalid,
+#formulaire_benevole textarea:invalid {
+    border-color: #c62828;
 }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir bénévole</title>
+    <!-- Lien vers les styles CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lien bootstrap icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body id="benevole">
+    <header>
+        <nav>
+            <div>
+                <img src="images/OG_logo_boussole.png" alt="Logo de l'ONG Boussole du Congo">
+            </div>
+            <ul>
+                <li>
+                    <a href="index.html">Accueil</a>
+                </li>
+                <li>
+                    <a href="about.html">A propos</a>
+                </li>
+                <li>
+                    <a href="domaines.html">Nos domaines d'intervention</a>
+                </li>
+                <li>
+                    <a href="dons.html">Faire un don</a>
+                </li>
+                <li>
+                    <a href="contacts.html">Contacts</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Changer le thème">
+                <i id="theme-icon" class="bi bi-moon-fill"></i>
+            </button>
+        </nav>
+    </header>
+    <section id="hero">
+        <h1>Vous voulez rejoindre l'aventure et aider les enfants démunis en devenant bénévole ? <br>
+            Remplissez ce formulaire
+        </h1>
+    </section>
+    <section id="formulaire_benevole">
+        <form action="">
+            
+            <label for="name">Nom :</label>
+            <input type="text" id="name" placeholder="Votre nom">
+
+            <label for="firstname">Prénom :</label>
+            <input type="text" id="firstname" placeholder="Votre prénom">
+
+            <label for="location">Votre pays :</label>
+            <select name="pays" id="pays">
+                <option value="default">Sélectionnez un pays</option>
+                <option value="congo_bzv">Congo-Brazzaville</option>
+                <option value="senegal">Sénégal</option>
+                <option value="algerie">Algérie</option>
+                <option value="france">France</option>
+            </select>
+
+            <label for="phone">N° Téléphone :</label>
+            <input type="text" id="phone" placeholder="Votre numéro de Téléphone(avec indicatif du pays)">
+
+            <label for="email">Email :</label>
+            <input type="text" id="email" placeholder="Votre email">
+
+            <label for="message">Message :</label>
+            <textarea id="message" placeholder="Un message particulier ?(facultatif)"></textarea>
+
+            <button type="submit" id="envoyer">Envoyer</button>
+
+            <button type="reset">Reprendre</button>
+
+        </form>
+    </section>
+    <footer class="fade-in">
+        <div id="footer-links">
+            <ul>
+                <li>
+                    <a href="#hero">Accueil</a>
+                </li>
+                <li>
+                    <a href="#formulaire_benevole">Formulaire</a>
+                </li>
+            </ul>
+        </div>
+        <div id="footer-contact" >
+            <p>Contactez-nous :</p>
+            <ul>
+                <li>
+                    <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=DmwnWslvszmbQrHWDTqmHjtSVRZJrxpWNnNhrGHcSpVbBrtRhGnNQRWMsCPchvNrkmVkJFjqCrlv" target="_blank">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://wa.me/242066121018" target="_blank">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="copyright" class="fade-in">
+            <p>&copy; 2026 Boussole du Congo. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <button id="back-to-top" aria-label="Retour en haut">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
