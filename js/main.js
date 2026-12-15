@@ -291,142 +291,242 @@ if (backToTopButton) {
 
 
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.querySelector("#formulaire_benevole form");
 
-    const nom = document.getElementById("name");
-    const prenom = document.getElementById("firstname");
-    const pays = document.getElementById("pays");
-    const telephone = document.getElementById("phone");
-    const email = document.getElementById("email");
-    const message = document.getElementById("message");
+    if (form) {
 
+        const nom = document.getElementById("name");
+        const prenom = document.getElementById("firstname");
+        const pays = document.getElementById("pays");
+        const telephone = document.getElementById("phone");
+        const email = document.getElementById("email");
+        const message = document.getElementById("message");
+
+        function afficherErreur(champ, texte) {
+            let erreur = document.createElement("small");
+            erreur.className = "erreur";
+            erreur.textContent = texte;
+
+            champ.insertAdjacentElement("afterend", erreur);
+        }
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            document.querySelectorAll(".erreur").forEach(function (element) {
+                element.remove();
+            });
+
+            let valide = true;
+
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let telephoneRegex = /^\+?[0-9\s().-]{7,20}$/;
+
+            if (nom.value.trim() === "") {
+                afficherErreur(nom, "Veuillez saisir votre nom.");
+                valide = false;
+            }
+
+            if (prenom.value.trim() === "") {
+                afficherErreur(prenom, "Veuillez saisir votre prénom.");
+                valide = false;
+            }
+
+            if (pays.value === "" || pays.value === "default") {
+                afficherErreur(pays, "Veuillez sélectionner votre pays.");
+                valide = false;
+            }
+
+            if (!telephoneRegex.test(telephone.value.trim())) {
+                afficherErreur(telephone, "Veuillez saisir un numéro valide.");
+                valide = false;
+            }
+
+            if (!emailRegex.test(email.value.trim())) {
+                afficherErreur(email, "Veuillez saisir une adresse e-mail valide.");
+                valide = false;
+            }
+
+            if (!valide) {
+                return;
+            }
+
+        });
+
+    }
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Fonction commune pour afficher les erreurs
     function afficherErreur(champ, texte) {
         let erreur = document.createElement("small");
         erreur.className = "erreur";
         erreur.textContent = texte;
-
         champ.insertAdjacentElement("afterend", erreur);
     }
 
-    form.addEventListener("submit", function (event) {
+    // Expressions régulières
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const telephoneRegex = /^\+?[0-9\s().-]{7,20}$/;
 
-        event.preventDefault();
-
-        // Supprimer les anciennes erreurs
+    // Fonction pour supprimer les anciennes erreurs
+    function supprimerErreurs() {
         document.querySelectorAll(".erreur").forEach(function (element) {
             element.remove();
         });
+    }
 
-        let valide = true;
+    // Fonction commune pour ouvrir WhatsApp
+    function envoyerWhatsApp(texte) {
+        let numeroWhatsApp = "242065829422";
 
-        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        let telephoneRegex = /^\+?[0-9\s().-]{7,20}$/;
+        let url = "https://wa.me/" + numeroWhatsApp
+            + "?text=" + encodeURIComponent(texte);
 
-        if (nom.value.trim() === "") {
-            afficherErreur(nom, "Veuillez saisir votre nom.");
-            valide = false;
-        }
+        window.open(url, "_blank");
+    }
 
-        if (prenom.value.trim() === "") {
-            afficherErreur(prenom, "Veuillez saisir votre prénom.");
-            valide = false;
-        }
 
-        if (pays.value === "") {
-            afficherErreur(pays, "Veuillez sélectionner votre pays.");
-            valide = false;
-        }
+    // =====================================
+    // FORMULAIRE BÉNÉVOLE
+    // =====================================
 
-        if (!telephoneRegex.test(telephone.value.trim())) {
-            afficherErreur(telephone, "Veuillez saisir un numéro valide.");
-            valide = false;
-        }
+    const formBenevole = document.querySelector("#formulaire_benevole form");
 
-        if (!emailRegex.test(email.value.trim())) {
-            afficherErreur(email, "Veuillez saisir une adresse e-mail valide.");
-            valide = false;
-        }
+    if (formBenevole) {
 
-        if (!valide) {
-            return;
-        }
+        const nom = document.getElementById("name");
+        const prenom = document.getElementById("firstname");
+        const pays = document.getElementById("pays");
+        const telephone = document.getElementById("phone");
+        const email = document.getElementById("email");
+        const message = document.getElementById("message");
 
-    });
+        formBenevole.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+            supprimerErreurs();
+
+            let valide = true;
+
+            if (nom.value.trim() === "") {
+                afficherErreur(nom, "Veuillez saisir votre nom.");
+                valide = false;
+            }
+
+            if (prenom.value.trim() === "") {
+                afficherErreur(prenom, "Veuillez saisir votre prénom.");
+                valide = false;
+            }
+
+            if (pays.value === "" || pays.value === "default") {
+                afficherErreur(pays, "Veuillez sélectionner votre pays.");
+                valide = false;
+            }
+
+            if (!telephoneRegex.test(telephone.value.trim())) {
+                afficherErreur(telephone, "Numéro de téléphone invalide.");
+                valide = false;
+            }
+
+            if (!emailRegex.test(email.value.trim())) {
+                afficherErreur(email, "Adresse e-mail invalide.");
+                valide = false;
+            }
+
+            if (!valide) return;
+
+            let texte = `
+NOUVELLE INSCRIPTION DE BÉNÉVOLE
+
+Nom : ${nom.value}
+Prénom : ${prenom.value}
+Pays : ${pays.options[pays.selectedIndex].text}
+Téléphone : ${telephone.value}
+Email : ${email.value}
+
+Message :
+${message.value || "Aucun message supplémentaire."}
+            `;
+
+            envoyerWhatsApp(texte);
+
+        });
+    }
+
+
+    // =====================================
+    // FORMULAIRE MEMBRES
+    // =====================================
+
+    const formMembres = document.querySelector("#formulaire_membres form");
+
+    if (formMembres) {
+
+        const nom1 = document.getElementById("name_m");
+        const prenom1 = document.getElementById("firstname_m");
+        const pays1 = document.getElementById("pays_m");
+        const telephone1 = document.getElementById("phone_m");
+        const email1 = document.getElementById("email_m");
+        const message1 = document.getElementById("message_m");
+
+        formMembres.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+            supprimerErreurs();
+
+            let valide = true;
+
+            if (nom1.value.trim() === "") {
+                afficherErreur(nom1, "Veuillez saisir votre nom.");
+                valide = false;
+            }
+
+            if (prenom1.value.trim() === "") {
+                afficherErreur(prenom1, "Veuillez saisir votre prénom.");
+                valide = false;
+            }
+
+            if (pays1.value === "" || pays1.value === "default") {
+                afficherErreur(pays1, "Veuillez sélectionner votre pays.");
+                valide = false;
+            }
+
+            if (!telephoneRegex.test(telephone1.value.trim())) {
+                afficherErreur(telephone1, "Numéro de téléphone invalide.");
+                valide = false;
+            }
+
+            if (!emailRegex.test(email1.value.trim())) {
+                afficherErreur(email1, "Adresse e-mail invalide.");
+                valide = false;
+            }
+
+            if (!valide) return;
+
+            let texte = `
+NOUVELLE DEMANDE D'ADHÉSION - BOUSSOLE DU CONGO
+
+Nom : ${nom1.value}
+Prénom : ${prenom1.value}
+Pays : ${pays1.options[pays1.selectedIndex].text}
+Téléphone : ${telephone1.value}
+Email : ${email1.value}
+
+Message :
+${message1.value || "Aucun message supplémentaire."}
+            `;
+
+            envoyerWhatsApp(texte);
+
+        });
+    }
 
 });
-
-const form = document.querySelector("#formulaire_benevole form");
-let nom = document.getElementById("name");
-let prenom = document.getElementById("firstname");
-let telephone = document.getElementById("phone");
-let email = document.getElementById("email");
-let message = document.getElementById("message");
-let pays = document.getElementById("pays")
-
-form.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    document.querySelectorAll(".erreur").forEach(function (element) {
-        element.remove();
-    });
-
-    let valide = true;
-
-    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    let telephoneRegex = /^\+?[0-9\s().-]{7,20}$/;
-
-    if (nom.value.trim() === "") {
-        afficherErreur(nom, "Veuillez saisir votre nom.");
-        valide = false;
-    }
-
-    if (prenom.value.trim() === "") {
-        afficherErreur(prenom, "Veuillez saisir votre prénom.");
-        valide = false;
-    }
-
-    if (pays.value === "") {
-        afficherErreur(pays, "Veuillez sélectionner votre pays.");
-        valide = false;
-    }
-
-    if (!telephoneRegex.test(telephone.value.trim())) {
-        afficherErreur(telephone, "Numéro de téléphone invalide.");
-        valide = false;
-    }
-
-    if (!emailRegex.test(email.value.trim())) {
-        afficherErreur(email, "Adresse e-mail invalide.");
-        valide = false;
-    }
-
-    if (!valide) {
-        return;
-    }
-
-// Construction du message WhatsApp
-let texte = `
-    NOUVELLE INSCRIPTION DE BÉNÉVOLE
-
-    Nom : ${nom.value}
-    Prénom : ${prenom.value}
-    Pays : ${pays.value}
-    Téléphone : ${telephone.value}
-    Email : ${email.value}
-
-    Message :
-    ${message.value}`;
-
-    // Ton numéro WhatsApp avec indicatif international
-    let numeroWhatsApp = "221784478015";
-
-    let url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(texte);
-
-    window.open(url, "_blank");
-
-});
-
-console.log("Le bouton Envoyer fonctionne !");

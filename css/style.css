@@ -519,8 +519,6 @@ p {
 
     margin: 8px;
 
-    border: 2px solid var(--green);
-
     border-radius: 50px;
 
     background: var(--green);
@@ -543,17 +541,16 @@ p {
     box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25);
 }
 
-#boutons .btn:first-child {
-    background: var(--yellow);
-    border-color: var(--yellow);
 
-    color: var(--dark) !important;
+#vert {
+    background: green;
 }
-
-#boutons .btn:first-child:hover {
-    background: #e4b41e;
+#jaune{
+    background: yellow;
 }
-
+#rouge{
+    background: red;
+}
 
 /* =========================
    10. PAGES INTERNES
@@ -1400,6 +1397,14 @@ body.dark-mode #theme-toggle {
     border-top: 5px solid var(--yellow);
 }
 
+#formulaire_benevole h2 {
+    text-align: center;
+    color: var(--green);
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+}
+
+
 #formulaire_benevole form {
     display: flex;
     flex-direction: column;
@@ -1505,6 +1510,10 @@ body.dark-mode #formulaire_benevole {
 body.dark-mode #formulaire_benevole label {
     color: var(--yellow);
 }
+body.dark-mode #formulaire_benevole h2 {
+    color: var(--yellow);
+}
+
 
 body.dark-mode #formulaire_benevole input,
 body.dark-mode #formulaire_benevole select,
@@ -1613,5 +1622,206 @@ body.dark-mode #formulaire_benevole > button:last-child {
         padding: 13px 15px;
         text-align: center;
         font-size: 0.9rem;
+    }
+}
+
+
+/* =========================================
+   PAGE DEVENIR MEMBRE
+========================================= */
+
+/* Section Hero */
+#hero {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+#hero h1 {
+    max-width: 900px;
+    margin: auto;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* =========================================
+   FORMULAIRE MEMBRES
+========================================= */
+
+#formulaire_membres {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #f5f1e9;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#formulaire_membres h2 {
+    text-align: center;
+    color: var(--green);
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+}
+
+/* Organisation du formulaire */
+#formulaire_membres form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Labels */
+#formulaire_membres label {
+    font-weight: 600;
+    color: var(--green-dark);
+    margin-top: 8px;
+}
+
+/* Champs de saisie */
+#formulaire_membres input,
+#formulaire_membres select,
+#formulaire_membres textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #222;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Effet au focus */
+#formulaire_membres input:focus,
+#formulaire_membres select:focus,
+#formulaire_membres textarea:focus {
+    border-color: #5b3b8f;
+    box-shadow: 0 0 5px rgba(91, 59, 143, 0.25);
+}
+
+/* Zone de message */
+#formulaire_membres textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+#formulaire_membres button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Bouton Envoyer */
+#formulaire_membres #envoyer {
+    background-color: var(--green);
+    color: #fff;
+    margin-top: 20px;
+}
+
+#formulaire_membres #envoyer:hover {
+    background-color: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+/* Bouton Reprendre */
+#formulaire_membres button[type="reset"] {
+    background-color: #ddd;
+    color: #333;
+}
+
+#formulaire_membres button[type="reset"]:hover {
+    background-color: #c5c5c5;
+}
+
+/* =========================================
+   MODE SOMBRE
+========================================= */
+
+body.dark-mode #formulaire_membres {
+    background-color: #181818;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode #formulaire_membres h2 {
+    color: var(--yellow);
+}
+
+body.dark-mode #formulaire_membres label {
+    color: var(--yellow);
+}
+
+body.dark-mode #formulaire_membres input,
+body.dark-mode #formulaire_membres select,
+body.dark-mode #formulaire_membres textarea {
+    background-color: #252525;
+    color: #fff;
+    border-color: #555;
+}
+
+body.dark-mode #formulaire_membres input::placeholder,
+body.dark-mode #formulaire_membres textarea::placeholder {
+    color: #aaa;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETTES ET MOBILES
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    #hero {
+        padding: 50px 20px;
+    }
+
+    #hero h1 {
+        font-size: 1.7rem;
+    }
+
+    #formulaire_membres {
+        width: auto;
+        margin: 30px 15px;
+        padding: 25px 20px;
+    }
+
+    #formulaire_membres h2 {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+
+    #formulaire_membres input,
+    #formulaire_membres select,
+    #formulaire_membres textarea {
+        font-size: 0.9rem;
+    }
+
+    #formulaire_membres button {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    #hero h1 {
+        font-size: 1.45rem;
+    }
+
+    #formulaire_membres {
+        padding: 20px 15px;
+    }
+
+    #formulaire_membres h2 {
+        font-size: 1.25rem;
     }
 }
