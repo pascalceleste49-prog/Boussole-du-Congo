@@ -1585,3 +1585,33 @@ body.dark-mode #formulaire_benevole > button:last-child {
 #formulaire_benevole textarea:invalid {
     border-color: #c62828;
 }
+
+
+/* =========================================
+   RESPONSIVE - SECTION CONTACTER_DONS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    #contacter_dons {
+        margin: 0;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    #contacter_dons p {
+        margin: 0 0 25px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    #contacter_dons .btn {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        margin: 12px auto;
+        padding: 13px 15px;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+}
