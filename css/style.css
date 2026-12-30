@@ -1,788 +1,591 @@
-/* =========================================================
-   BOUSSOLE DU CONGO
-   Feuille de style principale
-   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,900&family=Caveat:wght@700&display=swap');
 
-/* =========================
-   1. VARIABLES
-   ========================= */
-
+/* ===== Couleurs et base ===== */
 :root {
-    --green-dark: #064e3b;
-    --green: #087443;
-    --green-light: #10a765;
-
-    --yellow: #f4c430;
-    --yellow-light: #fff4c2;
-
-    --red: #c62828;
-
-    --white: #ffffff;
-    --cream: #f8faf7;
-    --light: #eef5f0;
-
-    --dark: #17211c;
-    --gray-dark: #46534c;
-    --gray: #6b756f;
-    --gray-light: #dfe7e2;
-
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.14);
-
-    --radius: 16px;
-    --transition: 0.3s ease;
-
-    --max-width: 1200px;
-}
-
-
-/* =========================
-   2. RESET
-   ========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+    --v: #07492f;
+    --j: #ffc800;
+    --fond: #fff;
+    --carte: #f3f5f4;
+    --txt: #111b2e;
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--cream);
-    color: var(--dark);
-    line-height: 1.7;
-    transition: all var(--transition);
+    margin: 0;
+    background: var(--fond);
+    color: var(--txt);
+    font-family: 'Nunito Sans',system-ui,sans-serif;
+    line-height: 1.5;
+}
+
+body.dark-mode {
+    --fond: #0e1a15;
+    --carte: #172820;
+    --txt: #eef4f0;
 }
 
 img {
     max-width: 100%;
-    display: block;
 }
 
-a {
+.wrap {
+    box-sizing: border-box;
+    width: min(1140px,100% - 32px);
+    margin: 24px auto;
+}
+
+/* ===== En-tête ===== */
+.top {
+    display: block;
+    position: static;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    background: var(--fond);
+    color: var(--txt);
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 8px max(16px,50% - 570px);
+    background: var(--v);
+    color: #fff;
+    font-size: .85rem;
+}
+
+.bar i,.piliers i {
+    color: var(--j);
+}
+
+.bar #theme-toggle {
+    margin: 0 0 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px max(16px,50% - 570px);
+}
+
+.logo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--v);
+    font-weight: 900;
+    font-size: 1.3rem;
+    line-height: 1.05;
     text-decoration: none;
 }
 
-ul {
-    list-style: none;
-}
-
-
-/* =========================
-   3. HEADER / NAVIGATION
-   ========================= */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: rgba(6, 78, 59, 0.97);
-    backdrop-filter: blur(10px);
-
-    border-bottom: 3px solid var(--yellow);
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-}
-
-nav {
-    max-width: var(--max-width);
-    margin: auto;
-
-    min-height: 85px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 10px 25px;
-}
-
-/* Logo */
-
-nav > div {
-    display: flex;
-    align-items: center;
-}
-
-nav img {
+.logo img {
     width: 70px;
     height: 70px;
     object-fit: contain;
-
-    transition: transform var(--transition);
 }
 
-nav img:hover {
-    transform: scale(1.06);
+.logo small {
+    display: block;
+    font: 700 .8rem Caveat,cursive;
 }
 
+.dark-mode .top .logo {
+    color: #fff;
+}
 
-/* Menu */
+.menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
 
-nav ul {
+.menu li a {
+    display: block;
+    padding: 7px 16px;
+    border-radius: 30px;
+    color: var(--txt);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.menu li a.on {
+    background: var(--v);
+    color: #fff;
+}
+
+.b {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+}
+
+.jaune {
+    background: var(--j);
+    color: #14210f;
+}
+
+.vert {
+    background: var(--v);
+    color: #fff;
+}
+
+.contour {
+    border-color: #fff;
+    color: #fff;
+}
+
+.ligne {
+    border-color: var(--v);
+    color: var(--txt);
+}
+
+/* ===== Bannière ===== */
+.hero {
+    min-height: 420px;
     display: flex;
     align-items: center;
+    padding: 32px max(16px,50% - 550px);
+    color: #fff;
+    background: linear-gradient(90deg,#062e1f 35%,transparent 70%),url(../images/hero.jpg) right center/auto 100% no-repeat,#062e1f;
+    border-bottom: 8px solid var(--j);
+    border-radius: 0 0 50% 0/0 0 40px 0;
+}
+
+.hero>div {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem,5vw,3.6rem);
+    line-height: 1.05;
+    font-weight: 900;
+    margin: 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--j);
+}
+
+/* ===== Les 4 domaines ===== */
+.piliers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    list-style: none;
+    padding: 16px 0;
+    background: var(--carte);
+    border-radius: 20px;
+}
+
+.piliers li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid #8884;
+}
+
+.piliers li:last-child {
+    border: 0;
+}
+
+.piliers i {
+    font-size: 2.2rem;
+    color: var(--v);
+}
+
+.dark-mode .piliers i {
+    color: var(--j);
+}
+
+/* ===== À propos et impact ===== */
+.apropos {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.apropos>img {
+    width: 100%;
+    border-radius: 18px;
+}
+
+h4 {
+    margin: 0;
+    color: var(--v);
+    font-size: 1rem;
+}
+
+.dark-mode h4 {
+    color: var(--j);
+}
+
+h4::before {
+    content: '';
+    display: inline-block;
+    width: 36px;
+    height: 5px;
+    margin-right: 8px;
+    background: var(--j);
+    vertical-align: middle;
+}
+
+h2 {
+    line-height: 1.15;
+    margin: 8px 0;
+}
+
+.impact {
+    background: var(--v);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+}
+
+.impact ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+}
+
+.impact li {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: .85rem;
+    border-right: 2px solid var(--j);
+}
+
+.impact li:last-child {
+    border: 0;
+}
+
+.impact i {
+    color: var(--j);
+    font-size: 1.6rem;
+}
+
+.impact strong {
+    color: var(--j);
+    font-size: 1.8rem;
+}
+
+.impact p {
+    font: 700 1.5rem Caveat,cursive;
+    margin: 0;
+}
+
+/* ===== Appel aux dons ===== */
+.appel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 40px 16px 300px;
+    border-radius: 20px;
+    background: url(../images/don.jpg) left/auto 100% no-repeat,#e3d3b6;
+    color: #10251b;
+}
+
+.appel h2 {
+    color: #07492f;
+}
+
+.appel div {
+    max-width: 440px;
+}
+
+/* ===== Nos actions ===== */
+.titre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
     gap: 8px;
 }
 
-nav ul li a {
-    position: relative;
-
-    display: block;
-
-    padding: 10px 14px;
-
-    color: var(--white);
-    font-size: 0.93rem;
-    font-weight: 600;
-
-    border-radius: 8px;
-
-    transition:
-        background var(--transition),
-        color var(--transition);
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 16px;
+    margin-top: 12px;
 }
 
-nav ul li a:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--yellow);
-}
-/* =========================================
-   BOUTON DARK MODE
-========================================= */
-
-#theme-toggle {
-    width: 45px;
-    height: 45px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: none;
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--white);
-
-    font-size: 1.2rem;
-
-    cursor: pointer;
-
-    transition: 0.3s ease;
-}
-
-#theme-toggle:hover {
-    background: var(--yellow);
-    color: var(--dark);
-
-    transform: rotate(20deg);
-}
-
-
-/* =========================
-   4. TITRES GÉNÉRAUX
-   ========================= */
-
-section {
-    padding: 90px 25px;
-}
-
-section > * {
-    max-width: var(--max-width);
-    margin-left: auto;
-    margin-right: auto;
-}
-
-h1,
-h2 {
-    line-height: 1.2;
-}
-
-h1 {
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    font-weight: 800;
-}
-
-h2 {
-    font-size: clamp(1.7rem, 3vw, 2.5rem);
-    color: var(--green-dark);
-    margin-bottom: 20px;
-}
-
-p {
-    color: var(--gray-dark);
-}
-
-
-/* =========================
-   5. HERO
-   ========================= */
-
-#hero {
-    position: relative;
-
-    min-height: 500px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-
-    padding: 100px 25px;
-
+.cartes article {
+    border: 1px solid #8883;
+    border-radius: 14px;
     overflow: hidden;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(6, 78, 59, 0.96),
-            rgba(8, 116, 67, 0.88)
-        );
+    padding-bottom: 8px;
 }
 
-#hero::before {
-    content: "";
-
-    position: absolute;
-
-    width: 350px;
-    height: 350px;
-
-    top: -150px;
-    right: -100px;
-
-    border-radius: 50%;
-
-    background: rgba(244, 196, 48, 0.18);
+.cartes img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
 }
 
-#hero::after {
-    content: "";
-
-    position: absolute;
-
-    width: 250px;
-    height: 250px;
-
-    bottom: -120px;
-    left: -80px;
-
-    border-radius: 50%;
-
-    background: rgba(198, 40, 40, 0.15);
-}
-
-#hero h1 {
+.cartes em {
+    display: inline-block;
+    margin: -18px 12px 0;
     position: relative;
-    z-index: 2;
-
-    color: var(--white);
-
-    margin-bottom: 20px;
+    padding: 3px 12px;
+    border-radius: 12px;
+    background: var(--v);
+    color: #fff;
+    font-style: normal;
+    font-size: .8rem;
 }
 
-#hero p {
-    position: relative;
-    z-index: 2;
-
-    max-width: 750px;
-
-    color: rgba(255, 255, 255, 0.9);
-
-    font-size: 1.1rem;
+.cartes h3,.cartes p {
+    margin: 4px 14px;
+    font-size: 1rem;
 }
 
+.cartes p {
+    font-size: .85rem;
+}
 
-/* =========================
-   6. HERO ACCUEIL
-   ========================= */
+.rejoindre {
+    text-align: center;
+}
 
-#index #hero {
-    min-height: 650px;
-
-    flex-direction: row;
-    gap: 70px;
-
+/* ===== Pied de page ===== */
+.foot {
+    display: block;
+    margin: 32px 0 0;
+    padding: 28px max(16px,50% - 570px) 12px;
+    width: auto;
+    background: var(--v);
+    color: #fff;
     text-align: left;
 }
 
-#index #hero > div {
-    position: relative;
-    z-index: 2;
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 24px;
+    align-items: start;
 }
 
-#index #img_hero {
-    flex: 0 0 300px;
+.foot .logo {
+    color: #fff;
+}
 
+.foot h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+.foot div>a:not(.b) {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+
+.foot>p {
+    border-top: 1px solid #fff4;
+    padding-top: 12px;
+    font-size: .85rem;
+}
+
+/* ===== Retour en haut ===== */
+#back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--j);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media(max-width:850px) {
+
+    .apropos {
+        grid-template-columns: 1fr;
+    }
+
+    .bar span {
+        font-size: .75rem;
+    }
+
+    .hero {
+        background: linear-gradient(#062e1fcc,#062e1fcc),url(../images/hero.jpg) center/cover;
+    }
+
+    .appel {
+        padding: 20px;
+        background: #e3d3b6;
+    }
+}
+
+/* ===== Autres pages ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+#hero {
+    margin: 0;
+    width: auto;
+    max-width: none;
+    min-height: 260px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 32px max(16px,50% - 550px);
+    color: #fff;
+    background: linear-gradient(90deg,#062e1f 45%,#062e1f22),url(../images/hero.jpg) right center/auto 100% no-repeat,#062e1f;
+    border-bottom: 8px solid var(--j);
+    border-radius: 0 0 50% 0/0 0 36px 0;
 }
 
-#index #img_hero img {
-    width: 280px;
-    height: 280px;
-
-    object-fit: contain;
-
-    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+#hero h1,#hero h2,#hero p {
+    max-width: 620px;
+    margin: 4px 0;
+    color: #fff;
 }
 
-#index #hero h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-
-    color: var(--yellow);
-
-    margin-bottom: 15px;
+#hero h1 {
+    font-size: clamp(1.8rem,4vw,2.8rem);
+    line-height: 1.1;
+    font-weight: 900;
 }
 
-#index #hero h2 {
-    color: var(--white);
-
-    font-size: clamp(1.2rem, 2vw, 1.7rem);
-
-    margin-bottom: 20px;
-}
-
-#index #hero p {
+#hero h2 {
     font-size: 1.1rem;
+    font-weight: 400;
 }
 
+#histoire,#mission,#valeurs,#objectifs,#equipe,#donation-options,#contacter_dons,#contact-info,#contact-form,#formulaire_membres,#formulaire_benevole {
+    width: min(900px,100% - 32px);
+    margin: 24px auto;
+    padding: 28px;
+    border-radius: 18px;
+    background: var(--carte);
+}
 
-/* =========================
-   7. PRESENTATION
-   ========================= */
+section h2 {
+    color: var(--v);
+}
 
-#presentation {
-    max-width: 1200px;
-    margin: auto;
+.dark-mode section h2,.dark-mode #contact-info h1 {
+    color: var(--j);
+}
 
+section h2::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 5px;
+    margin-bottom: 8px;
+    background: var(--j);
+}
+
+#hero h2::before {
+    display: none;
+}
+
+#valeurs ul,#objectifs ul,#donation-options ul {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-
-    gap: 25px;
-
-    padding-top: 80px;
-    padding-bottom: 80px;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
 }
 
-#presentation > div {
-    background: var(--white);
-
-    padding: 35px;
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    border-top: 4px solid var(--green);
-
-    transition:
-        transform var(--transition),
-        box-shadow var(--transition);
+#valeurs li,#objectifs li,#donation-options li {
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--fond);
+    border-top: 4px solid var(--j);
+    font-weight: 700;
 }
 
-#presentation > div:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
+#equipe {
+    background: var(--v);
+    color: #fff;
 }
 
-#presentation #description {
-    border-top-color: var(--yellow);
+#equipe h2 {
+    color: #fff;
 }
 
-#presentation #valeurs {
-    border-top-color: var(--green);
-}
-
-#presentation #objectifs {
-    border-top-color: var(--red);
-}
-
-#presentation h2 {
-    font-size: 1.4rem;
-}
-
-#presentation ul {
-    padding-left: 0;
-}
-
-#presentation li {
-    position: relative;
-
-    padding: 8px 0 8px 25px;
-
-    color: var(--gray-dark);
-}
-
-#presentation li::before {
-    content: "✓";
-
-    position: absolute;
-    left: 0;
-
-    color: var(--green);
-
-    font-weight: bold;
-}
-
-
-/* =========================
-   8. CHIFFRES / IMPACT
-   ========================= */
-
-#chiffres {
-    text-align: center;
-
-    background: var(--green-dark);
-}
-
-#chiffres h2 {
-    color: var(--white);
-}
-
-#chiffres > div > p {
-    color: rgba(255, 255, 255, 0.8);
-}
-
-#chiffres ul {
-    max-width: 900px;
-
-    margin: 45px auto 0;
-
+body#domaines {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 25px;
+    grid-template-columns: 1fr minmax(0,560px) minmax(0,560px) 1fr;
+    column-gap: 16px;
+    align-content: start;
 }
 
-#chiffres li {
-    padding: 30px;
-
-    background: rgba(255, 255, 255, 0.08);
-
-    border: 1px solid rgba(255, 255, 255, 0.15);
-
-    border-radius: var(--radius);
-
-    transition: transform var(--transition);
+#domaines .top,#domaines #hero,#domaines .foot {
+    grid-column: 1/-1;
 }
 
-#chiffres li:hover {
-    transform: translateY(-8px);
+#domaines section:not(#hero) {
+    margin: 24px 0 0;
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--carte);
+    border-top: 6px solid var(--v);
 }
 
-#chiffres li > span:first-child {
-    color: var(--yellow);
-
-    font-size: 3rem;
-    font-weight: 800;
+#education,#protection_de_lenvironnement {
+    grid-column: 2;
 }
 
-#chiffres li > span:nth-child(2) {
-    color: var(--yellow);
-
-    font-size: 2rem;
-    font-weight: bold;
+#sante,#lutte_contre_la_pauvrete {
+    grid-column: 3;
 }
 
-#chiffres li p {
-    margin-top: 5px;
-
-    color: var(--white);
-}
-
-
-/* =========================
-   9. BOUTONS
-   ========================= */
-
-#boutons {
+#contacter_dons {
     text-align: center;
-
-    padding: 70px 25px;
-
-    background: var(--light);
+    background: #e3d3b6;
+    color: #10251b;
 }
 
 .btn {
     display: inline-block;
-
-    padding: 13px 28px;
-
-    margin: 8px;
-
-    border-radius: 50px;
-
-    background: var(--green);
-
-    color: var(--white) !important;
-
+    margin: 6px;
+    padding: 11px 24px;
+    border-radius: 30px;
+    background: var(--j);
+    color: #14210f;
     font-weight: 700;
-
-    transition:
-        transform var(--transition),
-        background var(--transition),
-        box-shadow var(--transition);
+    text-decoration: none;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-
-    background: var(--green-dark);
-
-    box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25);
-}
-
-
-#vert {
-    background: green;
-}
-#jaune{
-    background: yellow;
-}
-#rouge{
-    background: red;
-}
-
-/* =========================
-   10. PAGES INTERNES
-   ========================= */
-
-#about section:not(#hero),
-#domaines section:not(#hero) {
-    max-width: 1000px;
-    margin: auto;
-}
-
-
-/* =========================
-   11. HISTOIRE / MISSION
-   ========================= */
-
-#histoire,
-#mission,
-#education,
-#sante,
-#protection_de_lenvironnement,
-#lutte_contre_la_pauvrete {
-    background: var(--white);
-}
-
-#histoire > div,
-#mission > div,
-#education,
-#sante,
-#protection_de_lenvironnement,
-#lutte_contre_la_pauvrete {
-    max-width: 1000px;
-
-    padding: 50px;
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-}
-
-#histoire h2,
-#mission h2,
-#education h2,
-#sante h2,
-#protection_de_lenvironnement h2,
-#lutte_contre_la_pauvrete h2 {
-    position: relative;
-
-    padding-bottom: 15px;
-}
-
-#histoire h2::after,
-#mission h2::after,
-#education h2::after,
-#sante h2::after,
-#protection_de_lenvironnement h2::after,
-#lutte_contre_la_pauvrete h2::after {
-    content: "";
-
-    position: absolute;
-
-    bottom: 0;
-    left: 0;
-
-    width: 60px;
-    height: 4px;
-
-    border-radius: 10px;
-
-    background: var(--yellow);
-}
-
-
-/* =========================
-   12. VALEURS / OBJECTIFS
-   ========================= */
-
-#valeurs,
-#objectifs,
-#equipe {
-    background: var(--cream);
-}
-
-#valeurs > div,
-#objectifs > div,
-#equipe > div {
-    max-width: 1000px;
-
-    padding: 45px;
-
-    background: var(--white);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-}
-
-#valeurs li,
-#objectifs li {
-    position: relative;
-
-    padding: 12px 15px 12px 35px;
-
-    border-bottom: 1px solid var(--gray-light);
-}
-
-#valeurs li::before {
-    content: "◆";
-
-    position: absolute;
-    left: 5px;
-
-    color: var(--yellow);
-}
-
-#objectifs li::before {
-    content: "✓";
-
-    position: absolute;
-    left: 5px;
-
-    color: var(--green);
-}
-
-
-/* =========================
-   13. DOMAINES
-   ========================= */
-
-#domaines #hero {
-    min-height: 450px;
-}
-
-#education,
-#sante,
-#protection_de_lenvironnement,
-#lutte_contre_la_pauvrete {
-    margin-top: 30px;
-    margin-bottom: 30px;
-
-    transition:
-        transform var(--transition),
-        box-shadow var(--transition);
-}
-
-#education:hover,
-#sante:hover,
-#protection_de_lenvironnement:hover,
-#lutte_contre_la_pauvrete:hover {
-    transform: translateY(-6px);
-
-    box-shadow: var(--shadow-hover);
-}
-
-#education {
-    border-left: 6px solid var(--green);
-}
-
-#sante {
-    border-left: 6px solid var(--red);
-}
-
-#protection_de_lenvironnement {
-    border-left: 6px solid var(--green-light);
-}
-
-#lutte_contre_la_pauvrete {
-    border-left: 6px solid var(--yellow);
-}
-
-
-/* =========================
-   14. PAGE DON
-   ========================= */
-
-#donation-options {
-    max-width: 1000px;
-    margin: auto;
-
-    text-align: center;
-}
-
-#donation-options ul {
-    max-width: 700px;
-
-    margin: 35px auto;
-
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-}
-
-#donation-options li {
-    padding: 25px;
-
-    background: var(--white);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    font-weight: 600;
-
-    border-top: 4px solid var(--yellow);
-
-    transition: transform var(--transition);
-}
-
-#donation-options li:hover {
-    transform: translateY(-6px);
-}
-
-#contacter_dons{
-    margin-left: 25em;
-}
-#contacter_dons p{
-    margin-left: 3em;
-    margin-bottom: 2em;
-}
-
-/* =========================
-   15. PAGE CONTACT
-   ========================= */
-
-#contact-info,
-#contact-form,
-#map {
-    max-width: 1000px;
-
-    margin: auto;
+.btn + .btn {
+    background: var(--v);
+    color: #fff;
 }
 
 #contact-info {
@@ -790,1038 +593,209 @@ p {
 }
 
 #contact-info ul {
-    max-width: 700px;
-
-    margin: 40px auto 0;
-
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
 }
 
 #contact-info li {
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    gap: 12px;
-
-    padding: 25px;
-
-    background: var(--white);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
+    gap: 8px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--fond);
+    overflow-wrap: anywhere;
 }
 
 #contact-info i {
     font-size: 2rem;
-
-    color: var(--green);
+    color: var(--v);
 }
 
-
-/* =========================
-   16. FORMULAIRE
-   ========================= */
-
-#contact-form {
-    margin-top: 30px;
-    margin-bottom: 30px;
-
-    padding: 50px;
-
-    background: var(--white);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
+.dark-mode #contact-info i {
+    color: var(--j);
 }
 
-#contact-form h2 {
-    text-align: center;
-}
-
-#contact-form form {
-    max-width: 700px;
-
-    margin: 35px auto 0;
-}
-
-#contact-form form > div {
-    margin-bottom: 20px;
-}
-
-#contact-form label {
-    display: block;
-
-    margin-bottom: 7px;
-
-    color: var(--green-dark);
-
-    font-weight: 700;
-}
-
-#contact-form input,
-#contact-form textarea {
-    width: 100%;
-
-    padding: 13px 15px;
-
-    border: 1px solid var(--gray-light);
-
-    border-radius: 10px;
-
-    outline: none;
-
-    background: var(--cream);
-
-    color: var(--dark);
-
-    font-family: inherit;
-
-    transition:
-        border var(--transition),
-        box-shadow var(--transition);
-}
-
-#contact-form input:focus,
-#contact-form textarea:focus {
-    border-color: var(--green);
-
-    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.12);
-}
-
-#contact-form textarea {
-    resize: vertical;
-}
-
-#contact-form button {
-    display: block;
-
-    margin: 25px auto 0;
-
-    padding: 13px 35px;
-
-    border: none;
-
-    border-radius: 50px;
-
-    background: var(--green);
-
-    color: var(--white);
-
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition: var(--transition);
-}
-
-#contact-form button:hover {
-    background: var(--green-dark);
-
-    transform: translateY(-2px);
-}
-
-
-/* =========================
-   17. GOOGLE MAPS
-   ========================= */
-
-#map {
-    margin-top: 30px;
-}
-
-#map h2 {
-    text-align: center;
-}
-
-#google-map {
-    overflow: hidden;
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    border: 5px solid var(--white);
-}
-
-#google-map iframe {
-    display: block;
-
-    width: 100%;
-    height: 400px;
-
-    border: none;
-}
-
-
-/* =========================
-   18. FOOTER
-   ========================= */
-
-footer {
-    margin-top: 50px;
-
-    padding: 60px 25px 25px;
-
-    background: #052f25;
-
-    color: var(--white);
-
-    border-top: 4px solid var(--yellow);
-}
-
-footer > div {
-    max-width: var(--max-width);
-
-    margin: auto;
-}
-
-#footer-links {
-    margin-bottom: 35px;
-}
-
-#footer-links ul {
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 10px 25px;
-}
-
-#footer-links a {
-    color: rgba(255, 255, 255, 0.8);
-
-    transition: color var(--transition);
-}
-
-#footer-links a:hover {
-    color: var(--yellow);
-}
-
-#footer-contact {
-    text-align: center;
-
-    padding: 25px 0;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-#footer-contact p {
-    color: var(--white);
-
-    margin-bottom: 15px;
-}
-
-#footer-contact ul {
-    display: flex;
-
-    justify-content: center;
-
-    gap: 15px;
-}
-
-#footer-contact a {
-    width: 45px;
-    height: 45px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.1);
-
-    color: var(--white);
-
-    font-size: 1.2rem;
-
-    transition: var(--transition);
-}
-
-#footer-contact a:hover {
-    background: var(--yellow);
-
-    color: var(--dark);
-
-    transform: translateY(-3px);
-}
-
-#copyright {
-    margin-top: 25px;
-
-    padding-top: 20px;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-
-    text-align: center;
-}
-
-#copyright p {
-    color: rgba(255, 255, 255, 0.6);
-
-    font-size: 0.9rem;
-}
-
-
-/* =========================
-   19. RESPONSIVE TABLETTE
-   ========================= */
-
-@media (max-width: 992px) {
-
-    nav {
-        flex-direction: column;
-
-        padding: 15px;
-    }
-
-    nav ul {
-        flex-wrap: wrap;
-
-        justify-content: center;
-
-        margin-top: 10px;
-    }
-
-    #index #hero {
-        flex-direction: column;
-
-        text-align: center;
-
-        gap: 30px;
-    }
-
-    #presentation {
-        grid-template-columns: 1fr;
-    }
-
-    #donation-options ul,
-    #contact-info ul {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* =========================
-   20. RESPONSIVE MOBILE
-   ========================= */
-
-@media (max-width: 600px) {
-
-    section {
-        padding: 60px 18px;
-    }
-
-    nav {
-        min-height: auto;
-    }
-
-    nav img {
-        width: 60px;
-        height: 60px;
-    }
-
-    nav ul {
-        gap: 3px;
-    }
-
-    nav ul li a {
-        padding: 7px 8px;
-
-        font-size: 0.78rem;
-    }
-
-    #hero {
-        min-height: 400px;
-
-        padding: 70px 20px;
-    }
-
-    #index #hero {
-        min-height: 550px;
-    }
-
-    #index #img_hero img {
-        width: 190px;
-        height: 190px;
-    }
-
-    #presentation > div,
-    #histoire > div,
-    #mission > div,
-    #valeurs > div,
-    #objectifs > div,
-    #equipe > div,
-    #contact-form {
-        padding: 25px;
-    }
-
-    #chiffres ul {
-        grid-template-columns: 1fr;
-    }
-
-    #google-map iframe {
-        height: 300px;
-    }
-
-    #footer-links ul {
-        flex-direction: column;
-
-        align-items: center;
-    }
-}
-/* =========================================
-   DARK MODE
-========================================= */
-
-/* BODY */
-
-body.dark-mode {
-    background-color: #121212;
-    color: #f5f5f5;
-}
-
-
-/* TEXTES */
-
-body.dark-mode p,
-body.dark-mode li {
-    color: #d1d1d1;
-}
-
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3 {
-    color: #ffffff;
-}
-
-
-/* HEADER */
-
-body.dark-mode header {
-    background: #052f25;
-}
-
-
-/* HERO */
-
-body.dark-mode #hero {
-    background:
-        linear-gradient(
-            135deg,
-            #032b20,
-            #064e3b
-        );
-}
-
-
-/* CARTES */
-
-body.dark-mode #presentation > div,
-body.dark-mode #histoire > div,
-body.dark-mode #mission > div,
-body.dark-mode #valeurs > div,
-body.dark-mode #objectifs > div,
-body.dark-mode #equipe > div,
-body.dark-mode #education,
-body.dark-mode #sante,
-body.dark-mode #protection_de_lenvironnement,
-body.dark-mode #lutte_contre_la_pauvrete,
-body.dark-mode #donation-options li,
-body.dark-mode #contact-info li,
-body.dark-mode #contact-form {
-    background-color: #1e1e1e;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-
-/* SECTIONS CLAIRES */
-
-body.dark-mode #presentation,
-body.dark-mode #valeurs,
-body.dark-mode #objectifs,
-body.dark-mode #equipe,
-body.dark-mode #boutons {
-    background-color: #121212;
-}
-
-
-/* SECTIONS BLANCHES */
-
-body.dark-mode #histoire,
-body.dark-mode #mission,
-body.dark-mode #education,
-body.dark-mode #sante,
-body.dark-mode #protection_de_lenvironnement,
-body.dark-mode #lutte_contre_la_pauvrete {
-    background-color: #181818;
-}
-
-
-/* TITRES */
-
-body.dark-mode h2 {
-    color: #f4c430;
-}
-
-
-/* FORMULAIRE */
-
-body.dark-mode input,
-body.dark-mode textarea {
-    background-color: #292929;
-
-    color: #ffffff;
-
-    border-color: #444444;
-}
-
-body.dark-mode input::placeholder,
-body.dark-mode textarea::placeholder {
-    color: #999999;
-}
-
-body.dark-mode input:focus,
-body.dark-mode textarea:focus {
-    border-color: var(--green-light);
-
-    box-shadow: 0 0 0 3px rgba(16, 167, 101, 0.15);
-}
-
-
-/* PAGE CONTACT */
-
-body.dark-mode #contact-info,
-body.dark-mode #contact-form,
-body.dark-mode #map {
-    background-color: #121212;
-}
-
-
-/* FOOTER */
-
-body.dark-mode footer {
-    background-color: #050505;
-}
-
-
-/* BORDURES */
-
-body.dark-mode #valeurs li,
-body.dark-mode #objectifs li {
-    border-color: #3a3a3a;
-}
-
-
-/* BOUTON THEME */
-
-body.dark-mode #theme-toggle {
-    background: var(--yellow);
-    color: #121212;
-}
-/* =========================================
-   ANIMATION FADE-IN
-========================================= */
-
-.fade-in {
-    opacity: 0;
-    transform: translateY(40px);
-
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* BOUTON RETOUR EN HAUT */
-#back-to-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px);
-    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
-    padding: 10px 15px;
-    border-radius: 50%;
-    background-color: var(--green);
-    color: var(--white);
-    height: 60px;
-    width: 60px;
-    font-size: 1.5rem;
-}
-#back-to-top:hover {
-    background-color: var(--green-dark);
-    transform: translateY(0) scale(1.1);
-}
-
-#back-to-top.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* =========================================
-   PAGE DEVENIR BENEVOLE
-========================================= */
-
-
-
-/* FORMULAIRE */
-
-#formulaire_benevole {
-    max-width: 850px;
-    margin: 60px auto;
-    padding: 50px;
-
-    background: var(--white);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    border-top: 5px solid var(--yellow);
-}
-
-#formulaire_benevole h2 {
-    text-align: center;
-    color: var(--green);
-    font-size: 1.8rem;
-    margin-bottom: 35px;
-}
-
-
-#formulaire_benevole form {
+form {
     display: flex;
     flex-direction: column;
+    gap: 8px;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: 700;
+}
+
+input,select,textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #8886;
+    border-radius: 10px;
+    background: var(--fond);
+    color: var(--txt);
+    font: inherit;
+}
+
+input:focus,select:focus,textarea:focus {
+    outline: 3px solid var(--j);
+}
+
+textarea {
+    min-height: 120px;
+}
+
+form button {
+    padding: 12px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--j);
+    color: #14210f;
+    font: 700 1rem 'Nunito Sans',sans-serif;
+    cursor: pointer;
+}
+
+form button[type=reset] {
+    background: none;
+    border: 1.5px solid var(--v);
+    color: var(--txt);
+}
+
+.erreur {
+    color: #c62828;
+    font-weight: 700;
+}
+
+.dark-mode .erreur {
+    color: #ff8a80;
+}
+
+@media(max-width:700px) {
+
+    body#domaines {
+        grid-template-columns: 16px 1fr 16px;
+    }
+
+    #education,#sante,#protection_de_lenvironnement,#lutte_contre_la_pauvrete {
+        grid-column: 2;
+    }
+}
+
+/* ===== Page Contact : localisation ===== */
+#location {
+    width: min(900px, 100% - 32px);
+    margin: 24px auto;
+    padding: 28px;
+    border-radius: 18px;
+    background: var(--carte);
+}
+
+#location h2 {
+    margin: 0 0 16px;
+}
+
+#location iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 14px;
+}
+
+@media (max-width: 700px) {
+    #location {
+        padding: 18px;
+    }
+
+    #location iframe {
+        height: 280px;
+    }
+}
+
+/* ===== Liens du pied de page au survol ===== */
+.foot a:not(.b) {
+    transition: color 0.2s;
+}
+
+.foot a:not(.b):hover,
+.foot a:not(.b):focus-visible {
+    color: #b8c0bc;
+}
+
+/* ===== Logo du pied de page au survol ===== */
+.foot .logo img {
+    transition: filter 0.2s;
+}
+
+.foot .logo:hover img,
+.foot .logo:focus-visible img {
+    filter: grayscale(100%);
+}
+
+/* ===== Logo et nom sur la même ligne (pied de page) ===== */
+.foot .cols > a.logo {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
     gap: 10px;
 }
 
-
-/* LABELS */
-
-#formulaire_benevole label {
-    margin-top: 12px;
-
-    color: var(--green-dark);
-    font-weight: 700;
-    font-size: 1rem;
+/* ===== Boutons membre et bénévole ===== */
+.rejoindre a {
+    background: transparent;
+    color: var(--txt);
+    border-color: var(--v);
+    transition: background-color 0.3s, color 0.3s;
 }
 
-
-/* CHAMPS DE SAISIE */
-
-#formulaire_benevole input,
-#formulaire_benevole select,
-#formulaire_benevole textarea {
-    width: 100%;
-    padding: 14px 16px;
-
-    border: 1px solid var(--gray-light);
-    border-radius: 10px;
-
-    background: var(--cream);
-    color: var(--dark);
-
-    font-family: inherit;
-    font-size: 0.95rem;
-
-    outline: none;
-
-    transition: var(--transition);
+.rejoindre a:hover,
+.rejoindre a:focus-visible {
+    background: var(--v);
+    color: #fff;
 }
 
-
-/* EFFET AU FOCUS */
-
-#formulaire_benevole input:focus,
-#formulaire_benevole select:focus,
-#formulaire_benevole textarea:focus {
-    border-color: var(--green);
-
-    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.12);
-
-    background: var(--white);
+/* ===== Page Souvenirs ===== */
+#visite {
+    width: min(640px, 100% - 32px);
+    margin: 24px auto;
 }
 
-
-/* ZONE MESSAGE */
-
-#formulaire_benevole textarea {
-    min-height: 130px;
-    resize: vertical;
+#visite figure {
+    margin: 0;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--carte);
 }
 
-
-/* BOUTONS */
-
-#formulaire_benevole form button {
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-#formulaire_benevole form #envoyer {
-    background: var(--green);
-    color: var(--white);
-}
-
-#formulaire_benevole form #envoyer:hover {
-    background: var(--green-dark);
-    transform: translateY(-2px);
-}
-
-#formulaire_benevole form button[type="reset"] {
-    background: var(--gray-light);
-    color: var(--dark);
-}
-
-#formulaire_benevole form button[type="reset"]:hover {
-    background: var(--gray);
-    color: var(--white);
-}
-
-/* =========================================
-   DARK MODE
-========================================= */
-
-body.dark-mode #formulaire_benevole {
-    background: #1e1e1e;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-body.dark-mode #formulaire_benevole label {
-    color: var(--yellow);
-}
-body.dark-mode #formulaire_benevole h2 {
-    color: var(--yellow);
-}
-
-
-body.dark-mode #formulaire_benevole input,
-body.dark-mode #formulaire_benevole select,
-body.dark-mode #formulaire_benevole textarea {
-    background: #292929;
-    color: var(--white);
-    border-color: #444;
-}
-
-body.dark-mode #formulaire_benevole input::placeholder,
-body.dark-mode #formulaire_benevole textarea::placeholder {
-    color: #999;
-}
-
-body.dark-mode #formulaire_benevole input:focus,
-body.dark-mode #formulaire_benevole select:focus,
-body.dark-mode #formulaire_benevole textarea:focus {
-    border-color: var(--green-light);
-    background: #292929;
-}
-
-body.dark-mode #formulaire_benevole > button:last-child {
-    color: var(--yellow);
-    border-color: #555;
-}
-
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 768px) {
-
-    #benevole #hero {
-        min-height: 350px;
-        padding: 60px 20px;
-    }
-
-    #formulaire_benevole {
-        margin: 35px 18px;
-        padding: 30px 22px;
-    }
-
-    #formulaire_benevole > button {
-        width: 100%;
-        margin-right: 0;
-    }
-}
-
-@media (max-width: 480px) {
-
-    #benevole #hero h1 {
-        font-size: 1.8rem;
-    }
-
-    #formulaire_benevole {
-        padding: 25px 18px;
-    }
-
-    #formulaire_benevole input,
-    #formulaire_benevole select,
-    #formulaire_benevole textarea {
-        font-size: 0.9rem;
-    }
-}
-
-
-.erreur {
+#visite img {
     display: block;
-    color: #c62828;
-    font-size: 13px;
-    margin-top: 5px;
-    margin-bottom: 10px;
-}
-
-#formulaire_benevole input:invalid,
-#formulaire_benevole select:invalid,
-#formulaire_benevole textarea:invalid {
-    border-color: #c62828;
-}
-
-
-/* =========================================
-   RESPONSIVE - SECTION CONTACTER_DONS
-========================================= */
-
-@media screen and (max-width: 600px) {
-
-    #contacter_dons {
-        margin: 0;
-        padding: 30px 20px;
-        text-align: center;
-    }
-
-    #contacter_dons p {
-        margin: 0 0 25px;
-        font-size: 0.95rem;
-        line-height: 1.6;
-    }
-
-    #contacter_dons .btn {
-        display: block;
-        width: 100%;
-        max-width: 300px;
-        margin: 12px auto;
-        padding: 13px 15px;
-        text-align: center;
-        font-size: 0.9rem;
-    }
-}
-
-
-/* =========================================
-   PAGE DEVENIR MEMBRE
-========================================= */
-
-/* Section Hero */
-#hero {
-    text-align: center;
-    padding: 70px 20px;
-}
-
-#hero h1 {
-    max-width: 900px;
-    margin: auto;
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-/* =========================================
-   FORMULAIRE MEMBRES
-========================================= */
-
-#formulaire_membres {
-    max-width: 750px;
-    margin: 60px auto;
-    padding: 40px;
-    background-color: #f5f1e9;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-#formulaire_membres h2 {
-    text-align: center;
-    color: var(--green);
-    font-size: 1.8rem;
-    margin-bottom: 35px;
-}
-
-/* Organisation du formulaire */
-#formulaire_membres form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Labels */
-#formulaire_membres label {
-    font-weight: 600;
-    color: var(--green-dark);
-    margin-top: 8px;
-}
-
-/* Champs de saisie */
-#formulaire_membres input,
-#formulaire_membres select,
-#formulaire_membres textarea {
     width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    background-color: #fff;
-    color: #222;
-    font-family: inherit;
-    font-size: 0.95rem;
-    outline: none;
-    transition: 0.3s ease;
-    box-sizing: border-box;
+    height: auto;
+    border-radius: 12px;
 }
 
-/* Effet au focus */
-#formulaire_membres input:focus,
-#formulaire_membres select:focus,
-#formulaire_membres textarea:focus {
-    border-color: #5b3b8f;
-    box-shadow: 0 0 5px rgba(91, 59, 143, 0.25);
+#visite h2 {
+    margin: 16px 0 0;
+    font-size: 1.3rem;
 }
 
-/* Zone de message */
-#formulaire_membres textarea {
-    min-height: 130px;
-    resize: vertical;
+#visite {
+    width: min(420px, 100% - 32px);
+    margin: 24px auto;
 }
 
-/* =========================================
-   BOUTONS
-========================================= */
-
-#formulaire_membres button {
-    padding: 13px 20px;
-    border: none;
-    border-radius: 7px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-/* Bouton Envoyer */
-#formulaire_membres #envoyer {
-    background-color: var(--green);
-    color: #fff;
-    margin-top: 20px;
-}
-
-#formulaire_membres #envoyer:hover {
-    background-color: var(--green-dark);
-    transform: translateY(-2px);
-}
-
-/* Bouton Reprendre */
-#formulaire_membres button[type="reset"] {
-    background-color: #ddd;
-    color: #333;
-}
-
-#formulaire_membres button[type="reset"]:hover {
-    background-color: #c5c5c5;
-}
-
-/* =========================================
-   MODE SOMBRE
-========================================= */
-
-body.dark-mode #formulaire_membres {
-    background-color: #181818;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
-}
-
-body.dark-mode #formulaire_membres h2 {
-    color: var(--yellow);
-}
-
-body.dark-mode #formulaire_membres label {
-    color: var(--yellow);
-}
-
-body.dark-mode #formulaire_membres input,
-body.dark-mode #formulaire_membres select,
-body.dark-mode #formulaire_membres textarea {
-    background-color: #252525;
-    color: #fff;
-    border-color: #555;
-}
-
-body.dark-mode #formulaire_membres input::placeholder,
-body.dark-mode #formulaire_membres textarea::placeholder {
-    color: #aaa;
-}
-
-/* =========================================
-   RESPONSIVE - TABLETTES ET MOBILES
-========================================= */
-
-@media screen and (max-width: 600px) {
-
-    #hero {
-        padding: 50px 20px;
-    }
-
-    #hero h1 {
-        font-size: 1.7rem;
-    }
-
-    #formulaire_membres {
-        width: auto;
-        margin: 30px 15px;
-        padding: 25px 20px;
-    }
-
-    #formulaire_membres h2 {
-        font-size: 1.4rem;
-        margin-bottom: 25px;
-    }
-
-    #formulaire_membres input,
-    #formulaire_membres select,
-    #formulaire_membres textarea {
-        font-size: 0.9rem;
-    }
-
-    #formulaire_membres button {
-        width: 100%;
-    }
-}
-
-@media screen and (max-width: 380px) {
-
-    #hero h1 {
-        font-size: 1.45rem;
-    }
-
-    #formulaire_membres {
-        padding: 20px 15px;
-    }
-
-    #formulaire_membres h2 {
-        font-size: 1.25rem;
-    }
+#visite img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
 }

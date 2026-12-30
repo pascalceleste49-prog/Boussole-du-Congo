@@ -25,28 +25,55 @@ if (savedTheme === "dark") {
 
 themeToggle.addEventListener("click", () => {
 
-    document.body.classList.toggle("dark-mode");
+    const changerTheme = () => {
+    
+        document.body.classList.toggle("dark-mode");
+    
+    
+        /*
+            Vérifier si le dark mode est actif
+        */
+    
+        if (document.body.classList.contains("dark-mode")) {
+    
+            localStorage.setItem("theme", "dark");
+    
+            themeIcon.classList.remove("bi-moon-fill");
+            themeIcon.classList.add("bi-sun-fill");
+    
+        } else {
+    
+            localStorage.setItem("theme", "light");
+    
+            themeIcon.classList.remove("bi-sun-fill");
+            themeIcon.classList.add("bi-moon-fill");
+        }
+    };
 
+    const sansAnimation = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /*
-        Vérifier si le dark mode est actif
-    */
-
-    if (document.body.classList.contains("dark-mode")) {
-
-        localStorage.setItem("theme", "dark");
-
-        themeIcon.classList.remove("bi-moon-fill");
-        themeIcon.classList.add("bi-sun-fill");
-
-    } else {
-
-        localStorage.setItem("theme", "light");
-
-        themeIcon.classList.remove("bi-sun-fill");
-        themeIcon.classList.add("bi-moon-fill");
+    // Navigateur ancien ou animations désactivées : changement direct
+    if (sansAnimation || !document.startViewTransition) {
+        changerTheme();
+        return;
     }
 
+    // Le nouveau thème se dévoile en cercle à partir du bouton
+    const bouton = themeToggle.getBoundingClientRect();
+    const x = bouton.left + bouton.width / 2;
+    const y = bouton.top + bouton.height / 2;
+    const rayon = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    document.startViewTransition(changerTheme).ready.then(() => {
+        document.documentElement.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${rayon}px at ${x}px ${y}px)`] },
+            { duration: 700, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+        );
+        themeIcon.animate(
+            { transform: ["rotate(-180deg) scale(0)", "rotate(0) scale(1)"] },
+            { duration: 500, easing: "ease-out" }
+        );
+    });
 });
 /* =========================================
    COMPTEURS ANIMÉS
@@ -530,3 +557,42 @@ ${message1.value || "Aucun message supplémentaire."}
     }
 
 });
+
+/* =========================================
+   ANIMATIONS AU CHARGEMENT DE LA PAGE
+========================================= */
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const apparaitre = (element, delai = 0, depart = "translateY(30px)") => {
+        element.animate(
+            [{ opacity: 0, transform: depart }, { opacity: 1, transform: "none" }],
+            { duration: 700, delay: delai, easing: "ease-out", fill: "backwards" }
+        );
+    };
+
+    // 1. L'en-tête descend
+    const entete = document.querySelector(".top");
+    if (entete) apparaitre(entete, 0, "translateY(-30px)");
+
+    // 2. Les textes de la bannière arrivent l'un après l'autre
+    document.querySelectorAll(".hero > div > *, #hero > *").forEach((element, i) => {
+        apparaitre(element, 200 + i * 150, "translateX(-40px)");
+    });
+
+    // 3. Les autres blocs apparaissent quand ils entrent à l'écran
+    const observateur = new IntersectionObserver((entrees) => {
+        entrees.forEach((entree) => {
+            if (!entree.isIntersecting) return;
+            entree.target.style.opacity = "";
+            apparaitre(entree.target);
+            observateur.unobserve(entree.target);
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll("main > :not(.hero), body > section:not(#hero), #contacter_dons")
+        .forEach((bloc) => {
+            bloc.style.opacity = "0";
+            observateur.observe(bloc);
+        });
+}

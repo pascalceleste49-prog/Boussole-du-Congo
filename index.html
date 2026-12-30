@@ -1,152 +1,140 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boussole du Congo - Accueil</title>
-    <!-- Lien vers les styles CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <!-- Lien bootstrap icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-</head>
-<body id="index">
-    <header>
-        <nav>
-            <div>
-                <img src="images/OG_logo_boussole.png" alt="Logo de l'ONG Boussole du Congo">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Boussole du Congo - Accueil</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    </head>
+    <body id="index">
+
+        <!-- En-tête et menu -->
+        <header class="top">
+            <div class="bar">
+                <span><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Marché de Ngambio, Brazzaville</span>
+                <span><i class="bi bi-telephone-fill" aria-hidden="true"></i> +242 06 612 10 18</span>
+                <span><i class="bi bi-envelope-fill" aria-hidden="true"></i> boussoleducongo@gmail.com</span>
+                <button id="theme-toggle" type="button" aria-label="Changer le thème"><i id="theme-icon" class="bi bi-moon-fill"></i></button>
             </div>
-            <ul>
-                <li>
-                    <a href="index.html">Accueil</a>
-                </li>
-                <li>
-                    <a href="about.html">A propos</a>
-                </li>
-                <li>
-                    <a href="domaines.html">Nos domaines d'intervention</a>
-                </li>
-                <li>
-                    <a href="dons.html">Faire un don</a>
-                </li>
-                <li>
-                    <a href="contacts.html">Contacts</a>
-                </li>
-            </ul>
-            <button id="theme-toggle" type="button" aria-label="Changer le thème">
-                <i id="theme-icon" class="bi bi-moon-fill"></i>
-            </button>
-        </nav>
-    </header>
-    <section id="hero" class="fade-in">
-        <div id="img_hero">
-            <img src="images/OG_logo_boussole.png" alt="Logo de l'ONG Boussole du Congo">
-        </div>
-        <div>
-            <h1>Boussole du Congo</h1>
-            <h2>Orienter - Accompaner - Transformer des vies</h2>
-            <p>Votre nouveau partenaire pour vos divers dons</p>
-        </div>
-    </section>
-    <section id="presentation" class="fade-in">
-        <div id="description">
-            <h2>Qu'est-ce que l'ONG Boussole du Congo ?</h2>
-            <p>
-                L'ONG Boussole du Congo est une organisation à but non lucratif qui vise à orienter, accompagner et transformer les vies des personnes dans le besoin et des personnes en difficulté. <br>
-                Grâce à ses nombreux membres et ses nombreux partenaires, l'ONG Boussole du Congo vise à accompagner les personnes dans le besoin, les familles livrés à elles-mêmes et les orphelins à garder espoir en la vie et leur rappeler qu'ils ne seront jamais seuls.
-            </p>
-        </div>
-        <div id="valeurs">
-            <h2>Nos valeurs</h2>
+            <div class="menu">
+                <a class="logo" href="index.html"><img src="images/OG_logo_boussole.png" alt=""><span>Boussole<br>du Congo<small>Orienter, accompagner, transformer</small></span></a>
                 <ul>
-                    <li>Intégrité</li>
-                    <li>Respect</li>
-                    <li>Engagement</li>
-                    <li>Excellence</li>
+                    <li><a href="index.html" class=on aria-current=page>Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="domaines.html">Nos actions</a></li>
+                    <li><a href="dons.html">Faire un don</a></li>
+                    <li><a href="contacts.html">Contact</a></li>
                 </ul>
-        </div>
-        <div id="objectifs">
-            <h2>Nos objectifs</h2>
-            <ul>
-                <li>Promouvoir l'éducation et la formation professionnelle</li>
-                <li>Améliorer l'accès aux soins de santé</li>
-                <li>Renforcer les capacités des communautés locales</li>
-                <li>Encourager le développement durable</li>
-            </ul>
-        </div>
-    </section>
-    <section id="chiffres" class="fade-in">
-        <div>
-            <h2>Notre impact</h2>
-            <p>Voici quelques chiffres qui illustrent notre travail :</p>
+                <a class="b jaune" href="dons.html"><i class="bi bi-heart-fill" aria-hidden="true"></i> Soutenir notre cause</a>
+            </div>
+        </header>
 
-            <ul>
-                <li class="fade-in">
-                    <span id="personnes-compteur">0</span>
-                    <span>+</span>
-                    <p>personnes aidées</p>
-                </li>
+        <!-- Contenu principal -->
+        <main>
 
-                <li class="fade-in">
-                    <span id="projets-compteur">0</span>
-                    <span>+</span>
-                    <p>projets implémentés</p>
-                </li>
+            <!-- Section : hero -->
+            <section class="hero">
+                <div>
+                    <h1>Ensemble pour un <span>avenir meilleur</span></h1>
+                    <p>Orientons et accompagnons les orphelins, les familles et les personnes dans le besoin pour qu’ils gardent espoir.</p>
+                    <a class="b jaune" href="dons.html"><i class="bi bi-heart-fill" aria-hidden="true"></i> Faire un don maintenant</a>
+                    <a class="b contour" href="about.html">Découvrir notre mission →</a>
+                </div>
+            </section>
+            <ul class="piliers wrap">
+                <li><i class="bi bi-mortarboard-fill" aria-hidden="true"></i><b>Éducation</b><span>Apprendre pour rêver plus grand</span></li>
+                <li><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i><b>Santé</b><span>Un meilleur accès aux soins</span></li>
+                <li><i class="bi bi-tree-fill" aria-hidden="true"></i><b>Environnement</b><span>Protéger pour l’avenir</span></li>
+                <li><i class="bi bi-people-fill" aria-hidden="true"></i><b>Lutte contre la pauvreté</b><span>Une main tendue, un espoir</span></li>
+            </ul>
 
-                <li class="fade-in">
-                    <span id="partenaires-compteur">0</span>
-                    <span>+</span>
-                    <p>partenaires locaux</p>
-                </li>
-            </ul>
-        </div>
-    </section>
-    <section id="boutons" class="fade-in">
-        <div>
-            <a href="dons.html" class="btn" target="_blank" id="vert">Faire un don</a>
-            <a href="membres.html" class="btn" target="_blank" id="jaune">Devenir membre</a>
-            <a href="benevole.html" class="btn" target="_blank" id="rouge">Devenir bénévole</a>
-        </div>
-    </section>
-    <footer class="fade-in">
-        <div id="footer-links">
-            <ul>
-                <li>
-                    <a href="#hero">Accueil</a>
-                </li>
-                <li>
-                    <a href="#presentation">Présentation</a>
-                </li>
-                <li>
-                    <a href="#chiffres">Chiffres clés</a>
-                </li>
-                <li>
-                    <a href="#boutons">Boutons</a>
-                </li>
-            </ul>
-        </div>
-        <div id="footer-contact" >
-            <p>Contactez-nous :</p>
-            <ul>
-                <li>
-                    <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=DmwnWslvszmbQrHWDTqmHjtSVRZJrxpWNnNhrGHcSpVbBrtRhGnNQRWMsCPchvNrkmVkJFjqCrlv" target="_blank">
-                        <i class="bi bi-envelope"></i>
+            <!-- Section : apropos -->
+            <section class="apropos wrap">
+                <img src="images/apropos.jpg" alt="Une fillette souriante tenant un ours en peluche">
+                <div>
+                    <h4>À propos de nous</h4>
+                    <h2>Une ONG engagée pour les plus vulnérables</h2>
+                    <p>L’ONG Boussole du Congo est une organisation à but non lucratif qui vise à orienter, accompagner et transformer les vies des personnes dans le besoin. Avec ses membres et partenaires, elle rappelle aux familles et aux orphelins qu’ils ne seront jamais seuls.</p>
+                    <a class="b vert" href="about.html">En savoir plus →</a>
+                </div>
+                <div id="chiffres" class="impact">
+                    <h2><i class="bi bi-bar-chart-fill" aria-hidden="true"></i> Notre impact</h2>
+                    <ul>
+                        <li><i class="bi bi-people-fill" aria-hidden="true"></i><strong><span id="personnes-compteur">0</span>+</strong>Personnes aidées</li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><strong><span id="projets-compteur">0</span>+</strong>Projets implémentés</li>
+                        <li><i class="bi bi-heart-fill" aria-hidden="true"></i><strong><span id="partenaires-compteur">0</span>+</strong>Partenaires locaux</li>
+                    </ul>
+                    <p>Ensemble, faisons encore plus !</p>
+                </div>
+            </section>
+
+            <!-- Section : appel -->
+            <section class="appel wrap">
+                <div>
+                    <h2><i class="bi bi-heart" aria-hidden="true"></i> Faites un don</h2>
+                    <p>Votre générosité change des vies. Chaque don, même modeste, fait une grande différence.</p>
+                </div>
+                <a class="b jaune" href="dons.html">Je fais un don →</a>
+            </section>
+
+            <!-- Section : wrap -->
+            <section class="wrap">
+                <div class="titre">
+                    <div>
+                        <h4>Nos actions</h4>
+                        <h2>Des actions concrètes sur le terrain</h2>
+                    </div>
+                    <a class="b ligne" href="domaines.html">Voir toutes nos actions →</a>
+                </div>
+                <div class="cartes">
+                    <article>
+                        <img src="images/a1.jpg" alt=""><em>Éducation</em>
+                        <h3>Éducation et formation</h3>
+                        <p>Soutenir les jeunes défavorisés.</p>
+                    </article>
+                    <article>
+                        <img src="images/a2.jpg" alt=""><em>Solidarité</em>
+                        <h3>Soutien aux familles</h3>
+                        <p>Accompagner les familles en difficulté.</p>
+                    </article>
+                    <article>
+                        <img src="images/a3.jpg" alt=""><em>Communauté</em>
+                        <h3>Développement durable</h3>
+                        <p>Renforcer les communautés locales.</p>
+                    </article>
+                </div>
+            </section>
+            <p class="rejoindre wrap"><a class="b vert" href="membres.html">Devenir membre</a>
+            <a class="b ligne" href="benevole.html">Devenir bénévole</a></p>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="foot">
+            <div class="cols">
+                <a class="logo" href="index.html"><img src="images/OG_logo_boussole.png" alt=""><span>Boussole<br>du Congo<small>Orienter, accompagner, transformer</small></span></a>
+                <div>
+                    <h3>Liens utiles</h3>
+                    <a href="about.html">À propos</a>
+                    <a href="domaines.html">Nos actions</a>
+                    <a href="dons.html">Faire un don</a>
+                    <a href="contacts.html">Contact</a>
+                </div>
+                <div>
+                    <h3>Suivez-nous</h3>
+                    <a href="https://wa.me/242066121018"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=boussoleducongo@gmail.com" target="_blank" rel="noopener">
+                        <i class="bi bi-envelope" aria-hidden="true"></i> E-mail
                     </a>
-                </li>
-                <li>
-                    <a href="https://wa.me/242066121018" target="_blank">
-                        <i class="bi bi-whatsapp"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div id="copyright" class="fade-in">
-            <p>&copy; 2026 Boussole du Congo. Tous droits réservés.</p>
-        </div>
-    </footer>
-    <button id="back-to-top" aria-label="Retour en haut">
-        <i class="bi bi-arrow-up"></i>
-    </button>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-</body>
+                </div>
+                <div>
+                    <h3>Recevez nos actualités</h3>
+                    <a class="b jaune" href="mailto:boussoleducongo@gmail.com?subject=Inscription%20aux%20actualités">S’inscrire par e-mail</a>
+                </div>
+            </div>
+            <p>© 2026 Boussole du Congo. Tous droits réservés.</p>
+        </footer>
+        <button id="back-to-top" aria-label="Retour en haut">↑</button>
+        <script src="js/main.js"></script>
+    </body>
 </html>
